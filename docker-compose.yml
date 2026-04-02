@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: operaxon_marketplace
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://postgres:password@postgres:5432/operaxon_marketplace
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: operaxon_marketplace
+      DB_USER: postgres
+      DB_PASSWORD: password
+      PORT: 3000
+      JWT_SECRET: dev_secret_key_change_in_production
+      POLYGON_RPC_URL: https://rpc-mumbai.maticvigil.com
+      POLYGON_CHAIN_ID: 80001
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
+
+volumes:
+  postgres_data:

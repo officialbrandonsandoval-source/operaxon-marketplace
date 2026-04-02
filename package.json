@@ -1,0 +1,52 @@
+{
+  "name": "operaxon-marketplace",
+  "version": "1.0.0",
+  "description": "Agent settlement network for the Operaxon ecosystem",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "test:integration": "jest --testPathPattern=integration",
+    "migrate": "node src/db/migrate.js",
+    "contract:compile": "hardhat compile",
+    "contract:test": "hardhat test",
+    "contract:deploy:mumbai": "hardhat run scripts/deploy.js --network mumbai",
+    "lint": "eslint src/",
+    "seed": "node src/db/seed.js"
+  },
+  "keywords": [
+    "agents",
+    "marketplace",
+    "blockchain",
+    "polygon",
+    "escrow"
+  ],
+  "author": "Operaxon",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.10.0",
+    "ethers": "^6.7.1",
+    "jsonwebtoken": "^9.1.0",
+    "dotenv": "^16.3.1",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.0.0",
+    "joi": "^17.10.1",
+    "uuid": "^9.0.0",
+    "ed25519": "^0.0.4",
+    "tweetnacl": "^1.0.3"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.1",
+    "eslint": "^8.50.0",
+    "hardhat": "^2.19.0",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "@nomiclabs/hardhat-waffle": "^2.0.6",
+    "ethereum-waffle": "^4.0.10",
+    "chai": "^4.3.10"
+  }
+}
